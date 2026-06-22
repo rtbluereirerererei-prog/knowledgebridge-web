@@ -1,0 +1,207 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-navy-900: #0f1b2d;
+  --color-navy-800: #1a2a42;
+  --color-navy-700: #243b57;
+  --color-navy-600: #2e4c6d;
+  --color-navy-500: #3a5f8a;
+  --color-white: #ffffff;
+  --color-gray-50: #f8f9fa;
+  --color-gray-100: #f1f3f5;
+  --color-gray-200: #e9ecef;
+  --color-gray-300: #dee2e6;
+  --color-gray-400: #adb5bd;
+  --color-gray-500: #6c757d;
+  --color-gray-600: #495057;
+  --color-gray-700: #343a40;
+  --color-accent: #e07b2e;
+  --color-accent-light: #fff5ed;
+  --color-accent-dark: #c4651f;
+  --color-peach-50: #fff5ed;
+  --color-peach-100: #ffe8d4;
+  --color-peach-200: #ffd2ad;
+  --color-sky-50: #f0f7fb;
+  --color-sky-100: #dcebf3;
+  --color-sky-200: #bcd9e8;
+  --color-cream-50: #fdf9f1;
+  --color-cream-100: #faf2dd;
+
+  /* mockup.html 準拠パレット（トップページ用） */
+  --color-kb-orange: #f18a1f;
+  --color-kb-orange-light: #fbb040;
+  --color-kb-orange-pale: #ffe9cc;
+  --color-kb-blue: #2c5ba8;
+  --color-kb-blue-light: #5b8fd9;
+  --color-kb-blue-pale: #dce7f7;
+  --color-kb-navy: #1b2c5c;
+  --color-kb-green: #4caf7a;
+  --color-kb-green-pale: #dcf1e3;
+  --color-kb-yellow: #ffd24d;
+  --color-kb-pink: #ffd9e0;
+  --color-kb-cream: #fff5e8;
+  --color-kb-text: #2a3a55;
+  --color-kb-text-sub: #5a6a82;
+  --color-kb-line: #e5eaf2;
+
+  /* 新ブランドパレット（理想サイト 01.png からピクセル抽出した実色） */
+  --color-brand-ink: #0c1822;
+  --color-brand-ink-sub: #4a5560;
+  --color-brand-ink-mute: #7a8590;
+  --color-brand-line: #e3e6ea;
+  --color-brand-hairline: rgba(215, 170, 59, 0.45);
+  --color-brand-bg: #f9f4ea;
+  --color-brand-mute-bg: #f1ebde;
+  --color-brand-paper: #ffffff;
+  --color-brand-navy: #01254d;     /* ピクセル抽出 EC運用代行は、 文字色 */
+  --color-brand-navy-dk: #001738;
+  --color-brand-navy-lt: #2a5474;
+  --color-brand-gold: #d7aa3b;     /* ピクセル抽出 「コストから資産へ」ピル背景色 */
+  --color-brand-gold-lt: #e8c474;
+  --color-brand-gold-bg: #faf3e3;
+  --color-brand-cta: #f15c14;      /* ピクセル抽出 「卒業できます。」オレンジ文字色 */
+  --color-brand-cta-dk: #d44d0c;
+
+  /* タイポグラフィ：Modern Gothic 編集デザイン */
+  --font-display: var(--font-display-latin), var(--font-display-jp), "Zen Kaku Gothic New", "Hiragino Sans", "Yu Gothic", "Manrope", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-body: var(--font-body), "Noto Sans JP", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  color: var(--color-brand-ink);
+  font-family: var(--font-body);
+  font-feature-settings: "palt" 1; /* 日本語プロポーショナル */
+}
+
+/* ============================================================
+   Editorial 共通ユーティリティ
+   ============================================================ */
+
+/* 見出し用：Latin→Fraunces / JP→Shippori で自動カスケード */
+.font-display {
+  font-family: var(--font-display);
+  font-feature-settings: "ss01" 1, "ss02" 1, "palt" 1;
+  letter-spacing: -0.005em;
+}
+
+/* eyebrow（英語小キャップ風） */
+.font-eyebrow {
+  font-family: var(--font-display-latin), serif;
+  font-feature-settings: "smcp" 1, "c2sc" 1;
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.18em;
+}
+
+/* ペーパーグレイン：クリーム背景に敷くSVGノイズフィルタ
+   isolation:isolate で z-index コンテキストを独立化、::before は z:-1 で背面に。
+   ※ Tailwind の position-utility（absolute 等）と衝突しないよう、子要素に
+     `position: relative` を強制する古い書き方は撤廃 */
+.paper-grain {
+  position: relative;
+  isolation: isolate;
+}
+.paper-grain::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1; /* コンテンツの背面に確実に置く */
+  opacity: 0.6;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.92' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.55  0 0 0 0 0.45  0 0 0 0 0.30  0 0 0 0.08 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 240px 240px;
+}
+
+/* Hairlineゴールド線：編集デザインの区切り */
+.hairline {
+  border: 0;
+  height: 1px;
+  background: var(--color-brand-hairline);
+  margin: 0;
+}
+.hairline-on-dark {
+  background: linear-gradient(
+    to right,
+    transparent,
+    var(--color-brand-gold-lt) 20%,
+    var(--color-brand-gold-lt) 80%,
+    transparent
+  );
+  opacity: 0.5;
+}
+
+/* 章番号（§ 01 — 14）右上配置用 */
+.chapter-mark {
+  position: absolute;
+  top: 28px;
+  right: 32px;
+  font-family: var(--font-display-latin), serif;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.32em;
+  color: var(--color-brand-gold);
+  opacity: 0.75;
+  z-index: 5;
+  pointer-events: none;
+  font-variant-numeric: tabular-nums;
+}
+.chapter-mark--on-dark {
+  color: var(--color-brand-gold-lt);
+  opacity: 0.55;
+}
+
+/* 巨大プルクオート（Promise セクション用） */
+.pull-quote-mark {
+  font-family: var(--font-display-latin), serif;
+  font-weight: 800;
+  line-height: 0.8;
+  color: var(--color-brand-gold);
+  opacity: 0.18;
+  user-select: none;
+  pointer-events: none;
+}
+
+/* Word-by-Word 段階的フェードイン */
+@keyframes reveal-word {
+  from {
+    opacity: 0;
+    transform: translateY(0.4em);
+    filter: blur(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+.reveal-words [data-w] {
+  display: inline-block;
+  opacity: 0;
+  will-change: opacity, transform, filter;
+}
+.reveal-words.is-in-view [data-w] {
+  animation: reveal-word 0.85s cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
+  animation-delay: calc(var(--w-index, 0) * 0.08s);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-words [data-w] {
+    opacity: 1;
+    transform: none;
+    filter: none;
+    animation: none !important;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* 数字カウントアップ用：tabular-numsで桁ずれ防止 */
+.tabular-num {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1, "lnum" 1;
+}
